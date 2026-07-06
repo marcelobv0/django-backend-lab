@@ -1,0 +1,5 @@
+-r base.txt
+
+# Lint / format (same toolchain as the team's other repos)
+ruff==0.15.2
+pre-commit==4.4.0

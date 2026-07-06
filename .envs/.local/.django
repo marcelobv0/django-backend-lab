@@ -1,0 +1,5 @@
+# Local development only — throwaway values, never used in production.
+DJANGO_SETTINGS_MODULE=config.settings.local
+DJANGO_DEBUG=True
+DJANGO_SECRET_KEY=django-insecure-local-dev-key
+DJANGO_ALLOWED_HOSTS=*

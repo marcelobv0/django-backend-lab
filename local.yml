@@ -1,0 +1,45 @@
+# Local development stack — everything runs in containers.
+#
+#   docker compose -f local.yml up --build
+#
+# Brings up Postgres and the Django dev server. Django waits for Postgres to be
+# healthy, then migrates, seeds the three demos, and serves at
+# http://localhost:8000/api/.
+
+volumes:
+  local_postgres_data: {}
+
+services:
+  django:
+    build:
+      context: .
+      dockerfile: ./compose/local/django/Dockerfile
+    image: backend_lab_local
+    container_name: backend_lab_django
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - .:/app          # live code reload during development
+    env_file:
+      - ./.envs/.local/.django
+      - ./.envs/.local/.postgres
+    ports:
+      - "8000:8000"
+    command: /start
+
+  postgres:
+    image: postgres:17-alpine
+    container_name: backend_lab_postgres
+    volumes:
+      - local_postgres_data:/var/lib/postgresql/data
+    env_file:
+      - ./.envs/.local/.postgres
+    ports:
+      - "5432:5432"     # exposed so you can connect from the host if you want
+    healthcheck:
+      # Django's `depends_on: condition: service_healthy` blocks on this.
+      test: ["CMD-SHELL", "pg_isready -U lab -d backend_lab"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

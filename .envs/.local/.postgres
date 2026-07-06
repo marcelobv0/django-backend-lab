@@ -1,0 +1,6 @@
+# Local development only — throwaway values, never used in production.
+POSTGRES_DB=backend_lab
+POSTGRES_USER=lab
+POSTGRES_PASSWORD=lab
+# Consumed by Django via DATABASE_URL (hostname = the compose service name).
+DATABASE_URL=postgres://lab:lab@postgres:5432/backend_lab

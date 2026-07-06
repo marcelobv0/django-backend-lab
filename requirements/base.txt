@@ -1,0 +1,11 @@
+# Core
+Django==6.0.2
+djangorestframework==3.16.1
+django-cors-headers==4.9.0
+django-filter==25.1
+
+# Config
+django-environ==0.12.0
+
+# Postgres driver (binary wheel -> no system build deps needed)
+psycopg[binary]==3.3
